@@ -1,4 +1,4 @@
-# SEO · AEO · GEO: next steps for Elaaf Enterprises & Admire Sports
+# SEO · AEO · GEO: next steps for Admire Sports & Elaaf Enterprises
 
 The two `-SEO.zip` packages contain everything that can be fixed in the exported HTML. This file covers what **can't** be fixed there, what to verify, and what moves rankings most.
 
