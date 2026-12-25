@@ -16,7 +16,7 @@ Check the new site before pointing admiresports.com at it (Settings > Pages > Cu
 The 3D product ring uses `public/media/ring-v2`. The 3D gloves need the original
 `public/media/catalog/3d-v4` photos and stay hidden without them.
 
-## Catalogues (view only)
+## Catalogues
 1. Put your PDFs in the `catalogues` folder. The file name becomes the title.
 2. Run `npm run catalogues`.
 3. Commit and push. Never commit the `catalogues` folder itself (it is already ignored).
