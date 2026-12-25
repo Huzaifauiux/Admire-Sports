@@ -49,7 +49,11 @@ function Pages({ source }: { source: Source }) {
       // From a URL, only the parts needed for the pages on screen are fetched.
       const task = pdfjs.getDocument("url" in source ? { url: source.url, disableAutoFetch: true, disableStream: true, rangeChunkSize: 262144 } : { data: new Uint8Array(source.data.slice(0)) });
       cleanup = () => task.destroy();
+      task.onProgress = ({ loaded }: { loaded: number }) => {
+        if (!stopped) setStatus(`Loading pages… ${(loaded / 1048576).toFixed(1)} MB received`);
+      };
       const pdf = await task.promise;
+      task.onProgress = null;
       const el = box.current;
       if (stopped || !el) return;
       el.replaceChildren();
