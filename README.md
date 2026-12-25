@@ -1,4 +1,4 @@
-# Admire Sports website (Astro, static)
+# Admire Sports
 
     npm install
     npm run dev
@@ -20,6 +20,3 @@ The 3D product ring uses `public/media/ring-v2`. The 3D gloves need the original
 1. Put your PDFs in the `catalogues` folder. The file name becomes the title.
 2. Run `npm run catalogues`.
 3. Commit and push. Never commit the `catalogues` folder itself (it is already ignored).
-
-View only means there is no download or print button. Anyone who can view a page can still
-screenshot it, and a technical visitor can recover the file.
