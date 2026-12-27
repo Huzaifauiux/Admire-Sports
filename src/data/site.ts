@@ -9,8 +9,8 @@ export const site = {
   "whatsapp": "923086356945",
   "address": "Shahabpura Road, Muzaffarpur, Sialkot, Pakistan",
   "logo": "/logo.avif",
-  "moq": 50,
-  "sample": 100
+  "moq": 20,
+  "sample": 50
 };
 export const categories = [
   {
