@@ -1,9 +1,8 @@
 // Prepares the PDFs in ./catalogues for the website. Run: npm run catalogues
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { webcrypto as crypto } from "node:crypto";
-import readline from "node:readline/promises";
 
-const LOCKED = false; // true: visitors need a password
+const LOCKED = true; // true: visitors need a password
 const ITERATIONS = 600000;
 
 const pdfs = readdirSync("catalogues").filter((f) => f.toLowerCase().endsWith(".pdf")).sort((a, b) => b.startsWith("Complete") - a.startsWith("Complete") || a.localeCompare(b));
@@ -12,18 +11,16 @@ if (!pdfs.length) {
   process.exit(1);
 }
 
-let password = "";
-if (LOCKED) {
-  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-  password = (await rl.question("Catalogue password (10 characters or more; it will be visible as you type): ")).trim();
-  rl.close();
-  if (password.length < 10) {
-    console.log("Too short. Nothing was changed.");
-    process.exit(1);
-  }
+// Each catalogue's password is kept in catalogues/passwords.json (never uploaded).
+const titleOf = (file) => file.replace(/\.pdf$/i, "").replace(/[-_]+/g, " ").trim();
+const passwords = LOCKED ? JSON.parse(readFileSync("catalogues/passwords.json", "utf8")) : {};
+const missing = LOCKED ? pdfs.map(titleOf).filter((t) => !passwords[t]) : [];
+if (missing.length) {
+  console.log("Add a password to catalogues/passwords.json for:", missing.join(", "), "- nothing was changed.");
+  process.exit(1);
 }
 
-async function encrypt(data) {
+async function encrypt(data, password) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
@@ -35,10 +32,10 @@ rmSync("public/catalogues", { recursive: true, force: true });
 mkdirSync("public/catalogues", { recursive: true });
 const list = [];
 for (const [i, file] of pdfs.entries()) {
-  const title = file.replace(/\.pdf$/i, "").replace(/[-_]+/g, " ").trim();
+  const title = titleOf(file);
   const name = `catalogue-${i + 1}.bin`;
   const data = readFileSync(`catalogues/${file}`);
-  writeFileSync(`public/catalogues/${name}`, LOCKED ? await encrypt(data) : data);
+  writeFileSync(`public/catalogues/${name}`, LOCKED ? await encrypt(data, passwords[title]) : data);
   list.push({ title, file: `/catalogues/${name}`, locked: LOCKED });
   console.log("Ready:", title);
 }
