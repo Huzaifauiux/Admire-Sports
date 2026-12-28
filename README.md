@@ -20,3 +20,11 @@ The 3D product ring uses `public/media/ring-v2`. The 3D gloves need the original
 1. Put your PDFs in the `catalogues` folder. The file name becomes the title.
 2. Create `catalogues/passwords.json` with one password per title, e.g. `{ "Complete Catalogue": "..." }`. Then run `npm run catalogues`.
 3. Commit and push. Never commit the `catalogues` folder itself (it is already ignored).
+
+## Email forms
+The contact, quote and design forms send to `info@admiresports.com` through FormSubmit.
+After publishing, submit one test form and click the activation link sent to that inbox.
+The address comes from `email` in `src/data/site.ts`; a new address needs activating again.
+
+## Social links
+Set the Instagram, Facebook and LinkedIn page links under `social` in `src/data/site.ts`.
