@@ -2,31 +2,31 @@
   {
     "title": "Complete Catalogue",
     "file": "/catalogues/catalogue-1.bin",
-    "locked": false
+    "locked": true
   },
   {
     "title": "Casualwear Catalogue",
     "file": "/catalogues/catalogue-2.bin",
-    "locked": false
+    "locked": true
   },
   {
     "title": "Fitnesswear Catalogue",
     "file": "/catalogues/catalogue-3.bin",
-    "locked": false
+    "locked": true
   },
   {
     "title": "Martial Arts Catalogue",
     "file": "/catalogues/catalogue-4.bin",
-    "locked": false
+    "locked": true
   },
   {
     "title": "Sportswear Catalogue",
     "file": "/catalogues/catalogue-5.bin",
-    "locked": false
+    "locked": true
   },
   {
     "title": "Workwear Catalogue",
     "file": "/catalogues/catalogue-6.bin",
-    "locked": false
+    "locked": true
   }
 ]
