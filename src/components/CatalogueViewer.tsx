@@ -140,7 +140,7 @@ export default function CatalogueViewer({ items }: { items: Item[] }) {
             <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1.5 w-full rounded-[var(--radius-control)] border hairline bg-white px-3 py-3 text-[16px] text-[#111214]" />
           </label>
           <p className="mt-2 text-sm text-muted">
-            No password? <a className="font-semibold text-accent underline" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Please send me the catalogue password.")}`}>Ask us on WhatsApp</a>
+            Each catalogue has its own password. No password? <a className="font-semibold text-accent underline" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Please send me the catalogue password.")}`}>Ask us on WhatsApp</a>
           </p>
         </div>
       )}
