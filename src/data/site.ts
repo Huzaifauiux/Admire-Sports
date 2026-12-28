@@ -10,6 +10,12 @@ export const site = {
   "whatsapp": "923086356945",
   "address": "Shahabpura Road, Muzaffarpur, Sialkot, Pakistan",
   "logo": "/logo.avif",
+  // Replace each link with the company's own page.
+  "social": {
+    "instagram": "https://www.instagram.com/",
+    "facebook": "https://www.facebook.com/",
+    "linkedin": "https://www.linkedin.com/"
+  },
   "moq": 20,
   "sample": 50
 };
