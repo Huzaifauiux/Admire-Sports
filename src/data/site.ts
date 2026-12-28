@@ -5,6 +5,7 @@ export const site = {
   "description": "Admire Sports is a custom clothing manufacturer and exporter based in Sialkot, Punjab, Pakistan. We have been manufacturing since 2000 and work with brands, clubs, teams and businesses that need custom sportswear, casualwear, fitnesswear, workwear and martial arts apparel.",
   "hero": "Custom sportswear, casualwear, fitnesswear, workwear and martial arts apparel for brands, clubs and teams, made in Sialkot and exported worldwide.",
   "email": "info@admiresports.com",
+  "salesEmail": "sales@admiresports.com",
   "phone": "+92 308 6356945",
   "whatsapp": "923086356945",
   "address": "Shahabpura Road, Muzaffarpur, Sialkot, Pakistan",
