@@ -10,11 +10,10 @@ export const site = {
   "whatsapp": "923086356945",
   "address": "Shahabpura Road, Muzaffarpur, Sialkot, Pakistan",
   "logo": "/logo.avif",
-  // Replace each link with the company's own page.
   "social": {
-    "instagram": "https://www.instagram.com/",
-    "facebook": "https://www.facebook.com/",
-    "linkedin": "https://www.linkedin.com/"
+    "facebook": "https://www.facebook.com/share/17nNpX378U/",
+    "instagram": "https://www.instagram.com/admire_international_?utm_source=qr&igsh=emthcnFhc2pqeXBt",
+    "linkedin": "https://www.linkedin.com/in/muhammad-jawad-mazhar-853357188?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
   },
   "moq": 20,
   "sample": 50
